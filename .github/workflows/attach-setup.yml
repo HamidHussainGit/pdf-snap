@@ -1,0 +1,29 @@
+name: Attach setup to release
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Direct URL of PDFSnapSetup.exe
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download setup
+        env:
+          URL: ${{ inputs.url }}
+        run: curl -fsSL --retry 3 --retry-delay 3 -o PDFSnapSetup.exe "$URL"
+      - name: Verify size
+        run: |
+          ls -l PDFSnapSetup.exe
+          test "$(stat -c%s PDFSnapSetup.exe)" -gt 100000000
+      - name: Attach to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: gh release upload v1.0.0 PDFSnapSetup.exe --repo "$REPO" --clobber
