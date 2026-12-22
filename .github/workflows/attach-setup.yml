@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       url:
-        description: Direct URL of PDFSnapSetup.exe
+        description: Direct URL of the setup file
         required: true
 
 permissions:
@@ -17,8 +17,8 @@ jobs:
       - name: Download setup
         env:
           URL: ${{ inputs.url }}
-        run: curl -fsSL --retry 3 --retry-delay 3 -o PDFSnapSetup.exe "$URL"
-      - name: Verify size
+        run: curl -fsSL --retry 3 --retry-delay 3 -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126 Safari/537.36" -e "https://qu.ax/Pmupz" -o PDFSnapSetup.exe "$URL"
+      - name: Verify download
         run: |
           ls -l PDFSnapSetup.exe
           test "$(stat -c%s PDFSnapSetup.exe)" -gt 100000000
