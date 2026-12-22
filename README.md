@@ -4,7 +4,7 @@ Turn any Shopify collection into a clean, clickable product catalog PDF in secon
 
 - **Website:** https://hamidhussaingit.github.io/pdf-snap/
 - **Download (Windows 10/11 64-bit):** https://github.com/HamidHussainGit/pdf-snap/releases/latest
-- **Get a license:** WhatsApp [+92 310 5994729](https://wa.me/923105994729) or email hamzahussain5556@gmail.com
+- **Want to buy a license?** Message us on WhatsApp: [+92 310 5994729](https://wa.me/923105994729)
 
 ## What is PDF Snap?
 
@@ -24,11 +24,7 @@ PDF Snap is a Windows desktop app for Shopify store owners. Paste any public col
 
 1. Download **PDFSnapSetup.exe** from the [latest release](https://github.com/HamidHussainGit/pdf-snap/releases/latest).
 2. If Windows SmartScreen appears, click **More info → Run anyway** (the app is not code-signed yet).
-3. Open PDF Snap, paste your activation key, and create your first catalog.
-
-## Licensing
-
-Each key is bound to one PC (Machine ID) and one website. Keys are verified offline.
+3. Open PDF Snap and follow the activation screen to get started.
 
 ---
 
