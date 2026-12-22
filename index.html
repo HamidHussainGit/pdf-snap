@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Snap — Shopify Collection to Catalog PDF for Windows</title>
+<meta name="description" content="PDF Snap turns any Shopify collection into a clean, clickable product catalog PDF. Paste a collection link, choose your layout and colors, and generate a PDF in seconds.">
+<meta name="theme-color" content="#6D28D9">
+<meta property="og:title" content="PDF Snap — Shopify Collection to Catalog PDF">
+<meta property="og:description" content="Paste a Shopify collection link, choose your layout and colors, and export a clean, clickable catalog PDF in seconds.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/screens/catalog-dark.jpg">
+<link rel="icon" type="image/png" href="assets/app_icon.png">
+<link rel="apple-touch-icon" href="assets/app_icon.png">
+<style>
+:root{
+  --bg:#FFFFFF; --bg-soft:#F7F6FA; --ink:#131118; --ink-2:#35313F; --muted:#625D70;
+  --line:#E9E6F0; --line-2:#D9D4E5;
+  --accent:#6D28D9; --accent-2:#7C3AED; --accent-soft:#F4F0FC; --accent-line:#DCCFF8;
+  --dark:#100E15; --dark-2:#17141F; --dark-line:rgba(255,255,255,.09); --dark-ink:#F4F2F8; --dark-muted:#ABA4BC;
+  --radius:14px; --maxw:1140px;
+  --shadow:0 26px 60px -26px rgba(24,12,56,.38), 0 10px 22px -12px rgba(24,12,56,.20);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{text-wrap:balance}
+::selection{background:rgba(124,58,237,.18)}
+
+/* ---------- layout helpers ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.section{padding:88px 0}
+.section.soft{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.head{max-width:660px;margin:0 auto 46px;text-align:center}
+.eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.head h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12;letter-spacing:-.03em;font-weight:800;margin:0 0 14px}
+.head p{margin:0;color:var(--muted);font-size:16.5px;line-height:1.65}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:48px;padding:0 22px;border-radius:10px;font-family:inherit;font-size:14.5px;font-weight:650;line-height:1;text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .15s ease,background .15s ease,border-color .15s ease,box-shadow .15s ease}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn svg{width:17px;height:17px;flex:0 0 17px}
+.btn-sm{height:38px;padding:0 16px;font-size:13.5px;border-radius:9px}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 12px 24px -12px rgba(109,40,217,.65)}
+.btn-primary:hover{background:#5B21B6;box-shadow:0 14px 26px -12px rgba(109,40,217,.7)}
+.btn-ghost{background:#fff;border-color:var(--line-2);color:var(--ink)}
+.btn-ghost:hover{border-color:#C7BFD8;background:var(--bg-soft)}
+.btn-wa{background:#15803D;color:#fff;box-shadow:0 12px 24px -14px rgba(21,128,61,.7)}
+.btn-wa:hover{background:#166534}
+.btn-wa svg,.btn svg.fill{fill:currentColor}
+.btn-dark{background:#17141F;color:#fff}
+.btn-dark:hover{background:#231F31}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.nav.scrolled{border-bottom-color:var(--line);box-shadow:0 8px 26px -22px rgba(20,10,50,.5)}
+.nav-in{max-width:var(--maxw);margin:0 auto;padding:0 24px;height:66px;display:flex;align-items:center;gap:26px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-weight:750;font-size:18px;letter-spacing:-.02em;text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand svg,.brand img{width:32px;height:32px;border-radius:9px;display:block}
+.nav-links{display:flex;gap:2px;margin-left:6px}
+.nav-links a{color:var(--muted);font-size:14px;font-weight:550;padding:8px 11px;border-radius:8px;text-decoration:none;transition:color .15s,background .15s}
+.nav-links a:hover{color:var(--ink);background:var(--bg-soft)}
+.nav-cta{margin-left:auto;display:flex;align-items:center;gap:10px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding:66px 0 76px}
+.hero::before{content:"";position:absolute;top:-260px;right:-180px;width:820px;height:820px;background:radial-gradient(closest-side,rgba(124,58,237,.13),transparent 72%);pointer-events:none}
+.hero-in{position:relative;max-width:var(--maxw);margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(36px,4.5vw,56px);line-height:1.05;letter-spacing:-.035em;font-weight:800;margin:0 0 20px}
+.hero h1 .uline{background:linear-gradient(transparent 80%,rgba(124,58,237,.20) 0);padding:0 2px}
+.hero .lead{margin:0;color:var(--muted);font-size:18px;line-height:1.65;max-width:540px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px;font-size:13.5px;color:var(--muted)}
+.hero-meta span{display:inline-flex;align-items:center;gap:7px}
+.hero-meta svg{width:15px;height:15px;color:var(--accent);flex:0 0 15px}
+.hero-visual{position:relative}
+.shot-frame{background:#0F0E14;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow)}
+.shot-bar{height:38px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#15131C;border-bottom:1px solid rgba(255,255,255,.07);color:#D6D0E3;font-size:12px;font-weight:600;letter-spacing:.01em}
+.shot-bar svg{width:15px;height:15px;border-radius:4px;display:block}
+.shot-bar .crumb{margin-left:auto;color:#8B849B;font-weight:500}
+.shot-frame > img{display:block;width:100%;height:auto}
+
+/* ---------- how it works ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;display:flex;flex-direction:column}
+.step-no{width:32px;height:32px;border-radius:9px;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);display:grid;place-items:center;font-weight:750;font-size:14px;margin-bottom:18px}
+.step h3{margin:0 0 8px;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.step p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.62}
+.step-demo{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line-2);font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:42px}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.url-pill{background:var(--bg-soft);border:1px solid var(--line);border-radius:7px;padding:4px 9px;font-size:12px;color:var(--ink-2);word-break:break-all}
+.dots{display:inline-flex;gap:5px}
+.dots i{width:14px;height:14px;border-radius:4px;display:block;border:1px solid rgba(0,0,0,.12)}
+.file-ok{display:inline-flex;align-items:center;gap:7px;color:var(--ink-2);font-weight:600}
+.file-ok svg{width:15px;height:15px;color:#16A34A;flex:0 0 15px}
+
+/* ---------- features ---------- */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.feat-ico{width:38px;height:38px;border-radius:10px;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);display:grid;place-items:center;margin-bottom:16px}
+.feat-ico svg{width:19px;height:19px}
+.feat h3{margin:0 0 7px;font-size:16.5px;font-weight:700;letter-spacing:-.01em}
+.feat p{margin:0;color:var(--muted);font-size:14.3px;line-height:1.62}
+
+/* ---------- gallery ---------- */
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.gshot{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#0F0E14;box-shadow:var(--shadow);line-height:0}
+.gshot img{display:block;width:100%;height:auto}
+.gcap{margin-top:16px;font-size:14px;color:var(--muted);line-height:1.6}
+.gcap b{display:block;color:var(--ink);font-size:15.5px;font-weight:700;margin-bottom:3px;letter-spacing:-.01em}
+
+/* ---------- license ---------- */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.split .eyebrow{margin-bottom:14px}
+.split h2{font-size:clamp(28px,3.2vw,38px);line-height:1.12;letter-spacing:-.03em;font-weight:800;margin:0 0 16px}
+.split .lead{margin:0;color:var(--muted);font-size:16.5px;line-height:1.65;max-width:520px}
+.checks{list-style:none;margin:26px 0 30px;padding:0;display:flex;flex-direction:column;gap:13px}
+.checks li{display:flex;gap:11px;align-items:flex-start;font-size:15px;color:var(--ink-2);line-height:1.5}
+.checks svg{width:19px;height:19px;color:var(--accent);flex:0 0 19px;margin-top:1px}
+.checks b{font-weight:650;color:var(--ink)}
+.split-actions{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.mail-note{font-size:13.5px;color:var(--muted)}
+.lic-visual{background:linear-gradient(180deg,#F5F1FC,#ECE6F9);border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;justify-content:center}
+.lic-visual img{display:block;width:min(300px,100%);height:auto;border-radius:14px;box-shadow:var(--shadow)}
+
+/* ---------- download ---------- */
+.dl-card{position:relative;overflow:hidden;background:var(--dark);border-radius:22px;padding:58px 48px 46px;color:var(--dark-ink);text-align:center}
+.dl-card::before{content:"";position:absolute;top:-260px;left:50%;transform:translateX(-50%);width:720px;height:520px;background:radial-gradient(closest-side,rgba(124,58,237,.42),transparent 72%);pointer-events:none}
+.dl-in{position:relative;max-width:660px;margin:0 auto}
+.dl-logo{width:64px;height:64px;border-radius:16px;display:block;margin:0 auto 22px;box-shadow:0 20px 40px -14px rgba(109,40,217,.65)}
+.dl-card h2{font-size:clamp(28px,3.2vw,38px);line-height:1.12;letter-spacing:-.03em;font-weight:800;margin:0 0 14px}
+.dl-card .lead{margin:0 0 28px;color:var(--dark-muted);font-size:16px;line-height:1.65}
+.dl-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-violet{background:#7C3AED;color:#fff;box-shadow:0 14px 30px -12px rgba(124,58,237,.7)}
+.btn-violet:hover{background:#6D28D9}
+.btn-outline-light{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.24);color:#fff}
+.btn-outline-light:hover{background:rgba(255,255,255,.09)}
+.dl-meta{margin-top:18px;font-size:13px;color:var(--dark-muted)}
+.dl-steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;padding-top:32px;border-top:1px solid var(--dark-line);text-align:left}
+.dl-step{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.55;color:var(--dark-muted)}
+.dl-step b{display:block;color:var(--dark-ink);font-size:14px;font-weight:650;margin-bottom:2px}
+.dl-num{flex:0 0 26px;width:26px;height:26px;border-radius:8px;background:rgba(124,58,237,.24);color:#C9B8F9;font-weight:700;font-size:12.5px;display:grid;place-items:center;margin-top:1px}
+
+/* ---------- faq ---------- */
+.faq{max-width:820px;margin:0 auto;border-top:1px solid var(--line-2)}
+.faq details{border-bottom:1px solid var(--line-2)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 44px 20px 2px;font-size:16px;font-weight:650;color:var(--ink);position:relative;letter-spacing:-.005em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:8px;top:50%;width:11px;height:11px;border-right:1.8px solid var(--muted);border-bottom:1.8px solid var(--muted);transform:translateY(-70%) rotate(45deg);transition:transform .2s ease}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq summary:hover{color:var(--accent)}
+.faq-a{padding:0 40px 22px 2px;color:var(--muted);font-size:15px;line-height:1.68;max-width:740px}
+.faq-a a{font-weight:600}
+
+/* ---------- footer ---------- */
+.footer{background:#0F0E13;color:#ABA4BC;padding:58px 0 28px;font-size:14px}
+.foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:38px;border-bottom:1px solid rgba(255,255,255,.08)}
+.foot-brand{max-width:330px}
+.foot-brand .brand{color:#fff}
+.foot-brand p{margin:14px 0 0;font-size:13.5px;line-height:1.65;color:#ABA4BC}
+.foot-cols{display:flex;gap:64px;flex-wrap:wrap}
+.foot-col h4{margin:0 0 12px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;font-weight:700}
+.foot-col a{display:block;color:#ABA4BC;padding:4px 0;font-size:14px;text-decoration:none}
+.foot-col a:hover{color:#fff}
+.foot-bot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:22px;font-size:13px;color:#7E788E}
+
+/* ---------- reveal ---------- */
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.06s}.js .reveal.d2{transition-delay:.12s}.js .reveal.d3{transition-delay:.18s}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .hero-in{grid-template-columns:1fr;gap:44px}
+  .hero-visual{max-width:760px}
+  .split{grid-template-columns:1fr;gap:40px}
+  .lic-visual{order:2;padding:26px}
+  .features{grid-template-columns:1fr 1fr}
+}
+@media (max-width:820px){
+  .nav-links{display:none}
+  .steps{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr}
+  .section{padding:70px 0}
+}
+@media (max-width:600px){
+  .features{grid-template-columns:1fr}
+  .hero{padding:42px 0 58px}
+  .hero .lead{font-size:16.5px}
+  .dl-card{padding:42px 22px 36px;border-radius:18px}
+  .dl-steps{grid-template-columns:1fr}
+  .head{margin-bottom:34px}
+  .btn{width:100%}
+  .nav-cta .btn{width:auto}
+  .hero-actions .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="PDF Snap home">
+      <svg viewBox="0 0 128 128" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset=".5" stop-color="#6D28D9"/><stop offset="1" stop-color="#4C1D95"/></linearGradient>
+          <linearGradient id="lg-shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity=".22"/><stop offset=".45" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+          <linearGradient id="lg-fold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDE9FE"/><stop offset="1" stop-color="#C4B5FD"/></linearGradient>
+        </defs>
+        <rect width="128" height="128" rx="30" fill="url(#lg-bg)"/>
+        <rect width="128" height="128" rx="30" fill="url(#lg-shine)"/>
+        <rect x="26" y="32" width="60" height="74" rx="9" fill="#FFF" opacity=".22"/>
+        <path d="M46 22H76L98 44V98A8 8 0 0 1 90 106H46A8 8 0 0 1 38 98V30A8 8 0 0 1 46 22Z" fill="#FFF"/>
+        <path d="M76 22V36A8 8 0 0 0 84 44H98Z" fill="url(#lg-fold)"/>
+        <rect x="51" y="55" width="16" height="16" rx="4" fill="#7C3AED"/>
+        <rect x="71" y="55" width="16" height="16" rx="4" fill="#A78BFA"/>
+        <rect x="51" y="76" width="16" height="16" rx="4" fill="#A78BFA"/>
+        <rect x="71" y="76" width="16" height="16" rx="4" fill="#6D28D9"/>
+      </svg>
+      PDF Snap
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#preview">Preview</a>
+      <a href="#license">License</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="https://github.com/HamidHussainGit/pdf-snap/releases/latest" target="_blank" rel="noopener">Download</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-in">
+    <div>
+      <span class="eyebrow">Shopify Collection PDF Maker</span>
+      <h1>Turn any Shopify collection into a <span class="uline">catalog PDF</span> in seconds.</h1>
+      <p class="lead">Paste a collection link, choose your layout and colors, and export a clean, clickable product catalog — no design tools, no copy-paste.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/HamidHussainGit/pdf-snap/releases/latest" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Download for Windows
+        </a>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+      <div class="hero-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Windows 10 &amp; 11</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Any public Shopify store</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>A4 &amp; Letter ready</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="shot-frame">
+        <div class="shot-bar">
+          <svg viewBox="0 0 128 128" aria-hidden="true">
+            <defs>
+              <linearGradient id="sb-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset=".5" stop-color="#6D28D9"/><stop offset="1" stop-color="#4C1D95"/></linearGradient>
+            </defs>
+            <rect width="128" height="128" rx="30" fill="url(#sb-bg)"/>
+            <path d="M46 22H76L98 44V98A8 8 0 0 1 90 106H46A8 8 0 0 1 38 98V30A8 8 0 0 1 46 22Z" fill="#FFF"/>
+            <rect x="51" y="55" width="16" height="16" rx="4" fill="#7C3AED"/>
+            <rect x="71" y="55" width="16" height="16" rx="4" fill="#A78BFA"/>
+            <rect x="51" y="76" width="16" height="16" rx="4" fill="#A78BFA"/>
+            <rect x="71" y="76" width="16" height="16" rx="4" fill="#6D28D9"/>
+          </svg>
+          PDF Snap
+          <span class="crumb">New Catalog</span>
+        </div>
+        <img src="assets/screens/catalog-dark.jpg" width="1400" height="900" alt="PDF Snap New Catalog screen with a collection URL, layout controls, colors and recent PDFs">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="section soft" id="how">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Three steps from link to PDF</h2>
+      <p>No spreadsheets, no screenshots, no manual layout. PDF Snap does the heavy lifting.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-no">1</div>
+        <h3>Paste your collection link</h3>
+        <p>Copy any collection URL from your Shopify store — PDF Snap fetches the products, prices, images and compare-at prices automatically.</p>
+        <div class="step-demo mono"><span class="url-pill">yourstore.com/collections/summer-sale</span></div>
+      </div>
+      <div class="step reveal d1">
+        <div class="step-no">2</div>
+        <h3>Choose layout &amp; colors</h3>
+        <p>Pick products per row, page size, orientation, margins, image fit, and your brand colors for title, price and buttons.</p>
+        <div class="step-demo">
+          <span class="dots" aria-hidden="true"><i style="background:#F3EADF"></i><i style="background:#D9B98C"></i><i style="background:#C9A876"></i><i style="background:#171412"></i></span>
+          <span>3 per row &middot; A4 &middot; Portrait</span>
+        </div>
+      </div>
+      <div class="step reveal d2">
+        <div class="step-no">3</div>
+        <h3>Generate your catalog</h3>
+        <p>Click Generate PDF. Your catalog is saved to the output folder and added to PDFs History so you can reopen or download it any time.</p>
+        <div class="step-demo mono"><span class="file-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Summer-Sale.pdf</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Features</span>
+      <h2>Everything you need for a polished catalog</h2>
+      <p>Built for store owners who want shareable catalogs without touching a design tool.</p>
+    </div>
+    <div class="features">
+      <div class="feat reveal">
+        <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.36 0l3-3a4.5 4.5 0 0 0-6.36-6.36l-1.5 1.5"/><path d="M14 10a4.5 4.5 0 0 0-6.36 0l-3 3a4.5 4.5 0 0 0 6.36 6.36l1.5-1.5"/></svg></div>
+        <h3>Paste &amp; generate</h3>
+        <p>Drop any public Shopify collection URL and let PDF Snap fetch every product with its image, price and sale price.</p>
+      </div>
+      <div class="feat reveal d1">
+        <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></div>
+        <h3>Full layout control</h3>
+        <p>1&ndash;6 products per row, A4 or Letter, portrait or landscape, custom margins and gaps, and Contain or Cover image fit.</p>
+      </div>
+      <div class="feat reveal d2">
+        <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.3 0 2-.9 2-1.9 0-1.1.9-1.9 1.9-1.9H17a4 4 0 0 0 4-4c0-5.2-4-10.2-9-10.2Z"/><circle cx="7.6" cy="11.4" r="1.1" fill="currentColor" stroke="none"/><circle cx="10.2" cy="7.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="7.6" r="1.1" fill="currentColor" stroke="none"/></svg></div>
+        <h3>Your brand colors</h3>
+        <p>Set title, price, button and background colors with hex values or the color picker to match your store.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 11.4 4.2A2 2 0 0 0 10 3.6H5a2 2 0 0 0-2 2v5c0 .5.2 1 .6 1.4l9.2 9.2a2 2 0 0 0 2.8 0l5-5a2 2 0 0 0 0-2.8Z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></div>
+        <h3>Smart labels</h3>
+        <p>Auto currency from your store, sale badges with struck-through prices, plus SOLD OUT and PRE BOOKING labels when you need them.</p>
+      </div>
+      <div class="feat reveal d1">
+        <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5 19 9.8l-6.2 2.1L10.7 18 5 3.5Z"/><path d="m13 13 5.5 5.5"/></svg></div>
+        <h3>Clickable catalogs</h3>
+        <p>Every product card and &ldquo;Shop Now&rdquo; button links to the product page, and the PDF carries your collection title as metadata.</p>
+      </div>
+      <div class="feat reveal d2">
+        <div class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.4"/><path d="M3.5 4.5v3.9h3.9"/><path d="M12 7.8V12l2.8 1.7"/></svg></div>
+        <h3>History &amp; themes</h3>
+        <p>Every generated PDF is saved to PDFs History with search, open and download. Switch between dark and light themes any time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PREVIEW / GALLERY ================= -->
+<section class="section soft" id="preview">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Preview</span>
+      <h2>Clean in dark. Crisp in light.</h2>
+      <p>A focused desktop app that stays out of your way — and keeps every catalog one click away.</p>
+    </div>
+    <div class="gallery">
+      <div class="reveal">
+        <div class="gshot"><img src="assets/screens/history-dark.jpg" width="1400" height="900" loading="lazy" alt="PDFs History screen listing generated catalog PDFs with search, Open PDF and Download buttons"></div>
+        <p class="gcap"><b>PDFs History</b>Search all generated catalogs and reopen or download any PDF again in one click.</p>
+      </div>
+      <div class="reveal d1">
+        <div class="gshot"><img src="assets/screens/settings-light.jpg" width="1400" height="900" loading="lazy" alt="PDF Snap Settings in light theme showing license details, validity bar and developer contact buttons"></div>
+        <p class="gcap"><b>Settings &amp; license</b>Output folder, license status with a live validity bar, and a dark or light theme toggle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LICENSE ================= -->
+<section class="section" id="license">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">Licensing</span>
+        <h2>Simple licensing. No accounts, no hassle.</h2>
+        <p class="lead">One key for one PC and one website. Your key is verified offline and locked to your Machine ID, so it keeps working without an internet connection.</p>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>1 PC + 1 website per key</b> &mdash; bound to your Machine ID and store domain.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Offline activation</b> &mdash; paste your key once and you are ready to go.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Flexible plans</b> &mdash; short-term and yearly plans to fit your store.</span></li>
+        </ul>
+        <div class="split-actions">
+          <a class="btn btn-wa" href="https://wa.me/923105994729?text=Hi%2C%20I%20want%20a%20PDF%20Snap%20license%20key." target="_blank" rel="noopener">
+            <svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 1.67c4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24-1.52 0-3.01-.42-4.3-1.22l-.31-.18-3.12.82.83-3.04-.2-.32a8.2 8.2 0 0 1-1.26-4.3c0-4.54 3.7-8.24 8.24-8.24zm-3.5 4.35c-.18 0-.47.07-.72.34-.25.27-.96.94-.96 2.29 0 1.35.98 2.66 1.12 2.84.14.18 1.9 3.05 4.7 4.15 2.32.92 2.79.74 3.29.69.5-.05 1.62-.66 1.85-1.3.23-.64.23-1.19.16-1.3-.07-.11-.25-.18-.53-.32-.28-.14-1.62-.8-1.87-.89-.25-.09-.43-.14-.62.14-.18.28-.71.89-.87 1.07-.16.18-.32.21-.6.07-.28-.14-1.17-.43-2.23-1.37-.82-.73-1.38-1.64-1.54-1.92-.16-.28-.02-.43.12-.57.12-.12.28-.32.42-.48.14-.16.18-.28.28-.46.09-.18.05-.35-.02-.49-.07-.14-.61-1.52-.86-2.08-.22-.53-.45-.46-.62-.47l-.5-.01z"/></svg>
+            Get a license on WhatsApp
+          </a>
+          <span class="mail-note">or email <a href="mailto:hamzahussain5556@gmail.com">hamzahussain5556@gmail.com</a></span>
+        </div>
+      </div>
+      <div class="lic-visual reveal d1">
+        <img src="assets/screens/activation.jpg" width="690" height="975" loading="lazy" alt="PDF Snap activation screen with the app logo, name, website, machine ID and activation key fields">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DOWNLOAD ================= -->
+<section class="section" id="download" style="padding-top:20px">
+  <div class="wrap">
+    <div class="dl-card reveal">
+      <div class="dl-in">
+        <img class="dl-logo" src="assets/logo.svg" width="64" height="64" alt="PDF Snap logo">
+        <h2>Download PDF Snap for Windows</h2>
+        <p class="lead">Install it like any desktop app — a Start Menu shortcut, an optional desktop shortcut, and a normal uninstall entry.</p>
+        <div class="dl-actions">
+          <a class="btn btn-violet" href="https://github.com/HamidHussainGit/pdf-snap/releases/latest" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+            Download Setup
+          </a>
+          <a class="btn btn-outline-light" href="https://github.com/HamidHussainGit" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+        <div class="dl-meta">Version 1.0.0 &middot; Windows 10 / 11 (64-bit) &middot; Setup ~109 MB</div>
+        <div class="dl-steps">
+          <div class="dl-step"><span class="dl-num">1</span><span><b>Run the setup</b>Double-click PDFSnapSetup.exe and choose Install.</span></div>
+          <div class="dl-step"><span class="dl-num">2</span><span><b>If SmartScreen appears</b>Click More info &rarr; Run anyway. The app is new and not code-signed yet.</span></div>
+          <div class="dl-step"><span class="dl-num">3</span><span><b>Activate &amp; create</b>Open PDF Snap, paste your activation key, and generate your first catalog.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section soft" id="faq">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Frequently asked questions</h2>
+      <p>Everything you might want to know before installing PDF Snap.</p>
+    </div>
+    <div class="faq reveal">
+      <details open>
+        <summary>Which Shopify stores work with PDF Snap?</summary>
+        <div class="faq-a">Any Shopify store whose products are publicly visible — for example <span class="mono">yourstore.com/collections/all</span>. PDF Snap reads the store&rsquo;s public collection data, so stores that have disabled public product access can&rsquo;t be fetched.</div>
+      </details>
+      <details>
+        <summary>Do I need an internet connection?</summary>
+        <div class="faq-a">You need internet to fetch products from your store. Once a catalog is generated, the PDF is saved on your PC and can be opened and shared offline. Your license key is verified offline as well.</div>
+      </details>
+      <details>
+        <summary>What happens when I click Generate PDF?</summary>
+        <div class="faq-a">PDF Snap fetches the collection, builds the catalog with your layout and colors, and saves it to your output folder (Documents by default). It is also added to PDFs History, where you can search, open or download it again later.</div>
+      </details>
+      <details>
+        <summary>Can I use one key on more than one PC?</summary>
+        <div class="faq-a">No. Each key is bound to one PC (your Machine ID) and one website. If you need PDF Snap on another computer, message us on <a href="https://wa.me/923105994729" target="_blank" rel="noopener">WhatsApp</a> for a new key.</div>
+      </details>
+      <details>
+        <summary>Windows showed &ldquo;Windows protected your PC&rdquo;. Is it safe?</summary>
+        <div class="faq-a">Yes. PDF Snap is simply not code-signed yet, so SmartScreen shows a warning for new apps. Click <b>More info &rarr; Run anyway</b>. The setup installs the app to Program Files and creates a normal uninstall entry in Windows Settings.</div>
+      </details>
+      <details>
+        <summary>Does it work on Mac or mobile?</summary>
+        <div class="faq-a">PDF Snap is a Windows desktop app for Windows 10 and Windows 11 (64-bit).</div>
+      </details>
+      <details>
+        <summary>How do I renew or change my plan?</summary>
+        <div class="faq-a">Open <b>Settings &rarr; License &rarr; Change / Renew Key</b>, or message us on WhatsApp. When a plan ends, the license bar turns red and the app asks for a new key.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="PDF Snap home">
+          <svg viewBox="0 0 128 128" aria-hidden="true">
+            <defs>
+              <linearGradient id="ft-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset=".5" stop-color="#6D28D9"/><stop offset="1" stop-color="#4C1D95"/></linearGradient>
+            </defs>
+            <rect width="128" height="128" rx="30" fill="url(#ft-bg)"/>
+            <rect x="26" y="32" width="60" height="74" rx="9" fill="#FFF" opacity=".22"/>
+            <path d="M46 22H76L98 44V98A8 8 0 0 1 90 106H46A8 8 0 0 1 38 98V30A8 8 0 0 1 46 22Z" fill="#FFF"/>
+            <path d="M76 22V36A8 8 0 0 0 84 44H98Z" fill="#C4B5FD"/>
+            <rect x="51" y="55" width="16" height="16" rx="4" fill="#7C3AED"/>
+            <rect x="71" y="55" width="16" height="16" rx="4" fill="#A78BFA"/>
+            <rect x="51" y="76" width="16" height="16" rx="4" fill="#A78BFA"/>
+            <rect x="71" y="76" width="16" height="16" rx="4" fill="#6D28D9"/>
+          </svg>
+          PDF Snap
+        </a>
+        <p>Turn Shopify collections into clean, shareable product catalog PDFs. Built for store owners by Hamid Hussain.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>Product</h4>
+          <a href="#how">How it works</a>
+          <a href="#features">Features</a>
+          <a href="#preview">Preview</a>
+          <a href="#download">Download</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="foot-col">
+          <h4>Contact</h4>
+          <a href="https://wa.me/923105994729" target="_blank" rel="noopener">WhatsApp: +92 310 5994729</a>
+          <a href="mailto:hamzahussain5556@gmail.com">hamzahussain5556@gmail.com</a>
+          <a href="https://github.com/HamidHussainGit" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/hamid-hussain-666999450/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>&copy; 2026 PDF Snap. All rights reserved.</span>
+      <span>Developed by Hamid Hussain</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var d = document.documentElement;
+  d.classList.add('js');
+  var nav = document.getElementById('nav');
+  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 6); }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Reveal on scroll
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // Open one FAQ at a time
+  var faqs = document.querySelectorAll('.faq details');
+  faqs.forEach(function (det) {
+    det.addEventListener('toggle', function () {
+      if (det.open) {
+        faqs.forEach(function (o) { if (o !== det) o.open = false; });
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
