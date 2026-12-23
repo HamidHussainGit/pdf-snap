@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PDF Snap â€” Turn any Shopify collection into a catalog PDF</title>
-<meta name="description" content="PDF Snap turns any public Shopify collection into a clean, clickable catalog PDF. Paste a link, pick your layout and colors, and export a ready-to-share PDF.">
+<title>PDF Snap — Turn any Shopify collection into a catalog PDF</title>
+<meta name="description" content="PDF Snap turns any Shopify collection into a clean, clickable catalog PDF. Use the Windows desktop app or the Shopify app, pick your layout and colors, and export a ready-to-share PDF.">
 <meta name="theme-color" content="#F3EEE3">
-<meta property="og:title" content="PDF Snap â€” Your collection, ready for print.">
-<meta property="og:description" content="Paste a Shopify collection link, pick your layout and colors, and export a clickable catalog PDF for Windows.">
+<meta property="og:title" content="PDF Snap — Your collection, ready for print.">
+<meta property="og:description" content="Turn any Shopify collection into a clean, clickable catalog PDF. Available as a Windows desktop app and a Shopify app.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hamidhussaingit.github.io/pdf-snap/">
 <meta property="og:image" content="https://hamidhussaingit.github.io/pdf-snap/assets/screens/catalog-dark.jpg">
@@ -17,7 +17,7 @@
 <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* ==========================================================================
-   PDF Snap â€” landing page
+   PDF Snap — landing page
    Clean, product-first layout.
    ========================================================================== */
 @font-face{font-family:"Manrope";src:url("assets/fonts/manrope.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
@@ -65,6 +65,9 @@ h1,h2,h3{text-wrap:balance}
 .btn-primary{background:var(--violet);color:#fff;box-shadow:0 12px 22px -14px rgba(76,29,149,.8)}
 .btn-primary:hover{background:var(--violet-deep);transform:translateY(-2px)}
 .btn-primary:active{transform:translateY(0)}
+.btn-outline{background:#fff;color:var(--ink);border-color:var(--line-2);box-shadow:none}
+.btn-outline:hover{border-color:var(--violet);color:var(--violet);transform:translateY(-2px)}
+.btn-outline:active{transform:translateY(0)}
 
 .text-link{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--ink);padding:6px 2px;border-bottom:1.5px solid var(--ink);transition:color .18s,border-color .18s,gap .18s}
 .text-link svg{width:14px;height:14px}
@@ -265,11 +268,19 @@ h1,h2,h3{text-wrap:balance}
 
 /* ---------- download / access ---------- */
 .access{padding-top:0}
-.download-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:36px 36px;background:#fff}
-.download-card h2{font-family:"Manrope","Segoe UI",system-ui,sans-serif;font-weight:800;font-size:clamp(28px,3vw,38px);line-height:1.15;letter-spacing:-.03em;margin:0 0 12px;color:var(--ink)}
-.download-card .lead{margin:0;color:var(--muted);font-size:16px;line-height:1.7;max-width:560px}
-.dl-meta-line{margin:14px 0 0;font-size:13px;color:var(--muted)}
-.download-actions{min-width:320px}
+.access-head{margin-bottom:36px;max-width:680px}
+.access-head .sec-h2{margin-top:0}
+.access-head .access-sub{margin:14px 0 0;color:var(--muted);font-size:16px;line-height:1.7;max-width:620px}
+.platform-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.platform-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;padding:32px;background:#fff;scroll-margin-top:100px}
+.platform-top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.platform-ico{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:var(--violet-soft);color:var(--violet);border:1px solid var(--violet-line);flex:0 0 42px}
+.platform-ico svg{width:20px;height:20px}
+.platform-tag{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.platform-card h3{font-family:"Manrope","Segoe UI",system-ui,sans-serif;font-weight:800;font-size:clamp(24px,2.2vw,30px);line-height:1.12;letter-spacing:-.025em;margin:0 0 10px;color:var(--ink)}
+.platform-card p{margin:0;color:var(--muted);font-size:15px;line-height:1.68;max-width:520px}
+.platform-card .dl-meta-line{margin:14px 0 0;font-size:13px;color:var(--muted)}
+.platform-actions{margin-top:auto;padding-top:26px}
 .dl-main{width:100%;justify-content:center;min-height:52px;font-size:15px}
 .access-links{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:16px}
 .access-link{font-size:13.5px;font-weight:600;color:var(--muted);text-decoration:none;transition:color .18s ease}
@@ -288,7 +299,7 @@ h1,h2,h3{text-wrap:balance}
 .faq-item summary::-webkit-details-marker{display:none}
 .faq-item summary span{flex:1}
 .faq-item summary::after{content:"+";flex:0 0 22px;font-family:"JetBrains Mono",monospace;font-size:18px;font-weight:400;line-height:1.2;color:var(--violet);text-align:right;transition:transform .25s var(--ease)}
-.faq-item[open] summary::after{content:"â€“"}
+.faq-item[open] summary::after{content:"–"}
 .faq-item summary:hover{color:var(--violet)}
 .faq-a{padding:0 44px 22px 0;color:var(--muted);font-size:14.5px;line-height:1.72;max-width:680px}
 .faq-a a{color:var(--violet);font-weight:650;text-decoration:underline;text-underline-offset:3px}
@@ -337,6 +348,8 @@ h1,h2,h3{text-wrap:balance}
 @media (max-width:860px){
   .nav-links,.nav-right .btn{display:none}
   .menu-btn{display:grid;margin-left:auto}
+  .platform-grid{grid-template-columns:1fr}
+  .mobile-menu .btn + .btn{margin-top:10px}
   .nav.menu-open .mobile-menu{display:block}
   .nav.menu-open .menu-btn span:nth-child(1){transform:translateY(4.6px) rotate(45deg)}
   .nav.menu-open .menu-btn span:nth-child(2){opacity:0}
@@ -369,6 +382,7 @@ h1,h2,h3{text-wrap:balance}
   .action-row{flex-direction:column}
   .action-row .btn{width:100%}
   .access-card{padding:30px 22px;border-radius:18px}
+  .platform-card{padding:26px 22px}
   .foot-cols{gap:28px 44px}
   .foot-bot{flex-direction:column;align-items:flex-start}
 }
@@ -418,6 +432,7 @@ h1,h2,h3{text-wrap:balance}
     <a href="#compare" data-mobile-nav>Compare</a>
     <a href="#faq" data-mobile-nav>FAQ</a>
     <a class="btn btn-primary" href="https://github.com/HamidHussainGit/pdf-snap/releases/latest/download/PDFSnapSetup.exe" target="_blank" rel="noopener">Download for Windows</a>
+    <a class="btn btn-outline" href="#download-shopify" data-mobile-nav>Get Shopify App</a>
   </div>
 </header>
 
@@ -427,24 +442,24 @@ h1,h2,h3{text-wrap:balance}
   <section class="hero" aria-label="Introduction">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow reveal"><span class="eyebrow-line" aria-hidden="true"></span>Windows app for Shopify stores</p>
+        <p class="eyebrow reveal"><span class="eyebrow-line" aria-hidden="true"></span>For Shopify stores</p>
 
         <h1 class="reveal d1">Turn a Shopify collection into a catalog PDF.</h1>
 
-        <p class="lead reveal d2">PDF Snap pulls products from any public collection link and lays them out in a clean, clickable PDF. Pick the layout, colors, and page size — then export.</p>
+        <p class="lead reveal d2">PDF Snap pulls products from your Shopify collection and lays them out in a clean, clickable PDF. Pick the layout, colors, and page size — then export.</p>
 
         <div class="hero-cta reveal d3">
-          <a class="btn btn-primary btn-lg" href="https://github.com/HamidHussainGit/pdf-snap/releases/latest/download/PDFSnapSetup.exe">
+          <a class="btn btn-primary btn-lg" href="https://github.com/HamidHussainGit/pdf-snap/releases/latest/download/PDFSnapSetup.exe" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 19h14"/></svg>
             <span>Download for Windows</span>
           </a>
-          <a class="text-link" href="#how">
-            <span>See how it works</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          <a class="btn btn-outline btn-lg" href="#download-shopify">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span>Shopify App</span>
           </a>
         </div>
 
-        <p class="hero-specs reveal d4">For Windows 10/11 &middot; Works with public Shopify collections</p>
+        <p class="hero-specs reveal d4">Windows desktop app &middot; Shopify embedded app &middot; Clickable product links</p>
       </div>
 
       <div class="hero-visual reveal d2" aria-label="PDF Snap app preview">
@@ -756,22 +771,56 @@ h1,h2,h3{text-wrap:balance}
   <!-- ================= DOWNLOAD / ACCESS ================= -->
   <section class="access section" id="download" aria-labelledby="download-heading">
     <div class="wrap">
-      <div class="download-card reveal">
-        <div>
-          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Download</p>
-          <h2 id="download-heading">Download PDF Snap for Windows</h2>
-          <p class="lead">Install the app, paste a collection link, and export your catalog as a PDF.</p>
+      <div class="access-head reveal">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Get PDF Snap</p>
+        <h2 class="sec-h2" id="download-heading">Choose how you want to use PDF Snap.</h2>
+        <p class="access-sub">Use the Windows desktop app, or run PDF Snap inside your Shopify admin as an embedded app.</p>
+      </div>
+
+      <div class="platform-grid">
+        <div class="platform-card reveal">
+          <div class="platform-top">
+            <div class="platform-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.1 10.2 4v7.1H3V5.1zm0 13.8 7.2 1V12.9H3v6zM11 3.9 21 2.5v8.6H11V3.9zm0 16.2V12.9h10v8.6L11 20.1z"/></svg>
+            </div>
+            <span class="platform-tag">Windows Desktop</span>
+          </div>
+          <h3>Download for Windows</h3>
+          <p>Install PDF Snap on your PC, paste a collection link, customize the layout, and export a clean catalog PDF.</p>
           <p class="dl-meta-line">v1.0.0 &middot; Windows 10/11 (64-bit) &middot; ~109 MB</p>
+          <div class="platform-actions">
+            <a class="btn btn-primary btn-lg dl-main" href="https://github.com/HamidHussainGit/pdf-snap/releases/latest/download/PDFSnapSetup.exe" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 19h14"/></svg>
+              <span>Download for Windows</span>
+            </a>
+            <div class="access-links">
+              <a class="access-link" href="https://github.com/HamidHussainGit/pdf-snap" target="_blank" rel="noopener">View on GitHub</a>
+              <span class="access-sep" aria-hidden="true"></span>
+              <a class="access-link" href="https://wa.me/923105994729?text=Hi%2C%20I%20want%20to%20buy%20a%20PDF%20Snap%20Windows%20license." target="_blank" rel="noopener">Need a license? WhatsApp us</a>
+            </div>
+          </div>
         </div>
-        <div class="download-actions">
-          <a class="btn btn-primary btn-lg dl-main" href="https://github.com/HamidHussainGit/pdf-snap/releases/latest/download/PDFSnapSetup.exe">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 19h14"/></svg>
-            <span>Download for Windows</span>
-          </a>
-          <div class="access-links">
-            <a class="access-link" href="https://github.com/HamidHussainGit/pdf-snap" target="_blank" rel="noopener">View on GitHub</a>
-            <span class="access-sep" aria-hidden="true"></span>
-            <a class="access-link" href="https://wa.me/923105994729?text=Hi%2C%20I%20want%20to%20buy%20a%20PDF%20Snap%20license." target="_blank" rel="noopener">Need a license? WhatsApp us</a>
+
+        <div class="platform-card reveal d1" id="download-shopify">
+          <div class="platform-top">
+            <div class="platform-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.34 3.36c-.84.06-1.84.56-2.42 1.22-.52.58-.98 1.54-.86 2.44.96.08 1.96-.48 2.54-1.18.58-.7.98-1.62.74-2.48zM18.96 16.62c-.48 1.08-.72 1.56-1.34 2.52-.86 1.32-2.08 2.96-3.6 2.98-1.34.02-1.68-.88-3.5-.86-1.82.02-2.2.88-3.54.86-1.52-.02-2.68-1.5-3.54-2.8-2.42-3.7-2.68-8.04-1.18-10.34 1.06-1.62 2.74-2.56 4.32-2.56 1.6 0 2.62.88 3.96.88 1.3 0 2.1-.88 3.98-.88 1.42 0 2.92.78 3.98 2.12-3.5 1.92-2.94 6.92.46 8.08z"/></svg>
+            </div>
+            <span class="platform-tag">Shopify App</span>
+          </div>
+          <h3>Use inside Shopify</h3>
+          <p>Open PDF Snap inside your Shopify admin, select a collection, adjust branding and layout, and generate a clickable catalog PDF. Monthly plan, billed through Shopify.</p>
+          <p class="dl-meta-line">Embedded app &middot; Works inside Shopify admin &middot; Monthly subscription</p>
+          <div class="platform-actions">
+            <a class="btn btn-outline btn-lg dl-main" href="https://wa.me/923105994729?text=Hi%2C%20I%20want%20to%20get%20the%20PDF%20Snap%20Shopify%20app%20for%20my%20store." target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/></svg>
+              <span>Get Shopify App</span>
+            </a>
+            <div class="access-links">
+              <a class="access-link" href="help.html">How it works</a>
+              <span class="access-sep" aria-hidden="true"></span>
+              <a class="access-link" href="https://wa.me/923105994729?text=Hi%2C%20I%20have%20a%20question%20about%20the%20PDF%20Snap%20Shopify%20app." target="_blank" rel="noopener">Questions? WhatsApp us</a>
+            </div>
           </div>
         </div>
       </div>
@@ -833,7 +882,8 @@ h1,h2,h3{text-wrap:balance}
           <a href="#how">How it works</a>
           <a href="#features">Features</a>
           <a href="#compare">Compare</a>
-          <a href="#download">Download</a>
+          <a href="#download">Download for Windows</a>
+          <a href="#download-shopify">Shopify App</a>
           <a href="#faq">FAQ</a>
           <a href="help.html">Help &amp; Support</a>
         </div>
