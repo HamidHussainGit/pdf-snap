@@ -107,28 +107,55 @@ h1,h2,h3{text-wrap:balance}
 .hero-cta{display:flex;align-items:center;flex-wrap:wrap;gap:16px 22px;margin-top:32px}
 .hero-specs{margin:24px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
 .hero-visual{min-width:0}
-.monitor{position:relative}
-.monitor-screen{background:#111015;border:1px solid #2A2A2E;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px -24px rgba(0,0,0,.35),0 4px 12px -6px rgba(0,0,0,.12);position:relative}
-.shot-bar{display:flex;align-items:center;gap:12px;padding:11px 14px;background:#1A191F;border-bottom:1px solid rgba(255,255,255,.08);color:#D6D1DE;position:relative;z-index:6}
-.shot-dots{display:flex;gap:6px}
-.shot-dots span{width:9px;height:9px;border-radius:50%;background:#3A3842}
-.shot-dots span:nth-child(1){background:#E26A5A}
-.shot-dots span:nth-child(2){background:#E2B84A}
-.shot-dots span:nth-child(3){background:#5BC47A}
-.shot-title{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:650;color:#ECE8F2;letter-spacing:-.01em}
-.shot-title img{width:14px;height:14px;border-radius:4px}
-.shot-meta{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#8C8696;transition:opacity .25s ease}
-.screen-viewport{position:relative;background:#141318}
-.screen-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transform:scale(1.01);transition:opacity .8s ease, transform 1.2s ease;display:block}
-.screen-slide.is-active{position:relative;opacity:1;transform:scale(1);z-index:2}
-.screen-slide.is-leaving{opacity:0;transform:scale(1);z-index:1}
-
-.screen-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
-.screen-dot{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:#D7D2E0;cursor:pointer;transition:all .25s ease}
-.screen-dot:hover{background:#A89FC0}
-.screen-dot.is-active{width:22px;border-radius:4px;background:var(--violet)}
+.hero-collage{position:relative;min-height:520px;padding:34px 24px 24px;isolation:isolate}
+.collage-bg{position:absolute;inset:0;border-radius:28px;background:linear-gradient(180deg,#FBFAFF 0%,#F3F0FA 100%);border:1px solid #E8E3F2;overflow:hidden;z-index:0}
+.collage-glow{position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
+.glow-a{width:320px;height:320px;right:-60px;top:-40px;background:radial-gradient(circle at 30% 30%, rgba(167,139,250,.45), rgba(167,139,250,0) 72%)}
+.glow-b{width:260px;height:260px;left:-40px;bottom:20px;background:radial-gradient(circle at 30% 30%, rgba(221,214,254,.9), rgba(221,214,254,0) 74%)}
+.collage-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(109,40,217,.035) 1px, transparent 1px),linear-gradient(90deg, rgba(109,40,217,.035) 1px, transparent 1px);background-size:28px 28px;mask-image:radial-gradient(circle at 50% 45%, #000 35%, transparent 95%);-webkit-mask-image:radial-gradient(circle at 50% 45%, #000 35%, transparent 95%)}
+.collage-card{position:absolute;margin:0;border-radius:14px;overflow:hidden;background:#18181B;border:1px solid rgba(24,24,27,.12);box-shadow:0 18px 40px -22px rgba(24,24,27,.45),0 6px 16px -10px rgba(24,24,27,.2);transition:transform .35s var(--ease), box-shadow .35s var(--ease)}
+.collage-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.collage-card-bar{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#1C1B22;border-bottom:1px solid rgba(255,255,255,.08);min-height:38px}
+.collage-card-bar span{width:8px;height:8px;border-radius:50%;background:#3F3D47}
+.collage-card-bar span:nth-child(1){background:#E26A5A}
+.collage-card-bar span:nth-child(2){background:#E2B84A}
+.collage-card-bar span:nth-child(3){background:#5BC47A}
+.card-back{width:54%;filter:saturate(.88) brightness(.98)}
+.card-left{left:2%;top:58px;transform:rotate(-6deg);z-index:1}
+.card-right{right:2%;top:92px;transform:rotate(5.5deg);z-index:2}
+.card-front{position:relative;width:78%;margin:34px auto 0;z-index:4;transform:rotate(-1.2deg);box-shadow:0 28px 60px -28px rgba(24,24,27,.55),0 10px 24px -12px rgba(24,24,27,.25)}
+.card-front:hover{transform:rotate(-1.2deg) translateY(-4px)}
+.card-front .collage-card-bar{gap:10px;padding:10px 14px}
+.card-front .dots{display:inline-flex;gap:6px;width:auto;height:auto;background:transparent}
+.card-front .dots i{width:9px;height:9px;border-radius:50%;background:#3F3D47;display:block}
+.card-front .dots i:nth-child(1){background:#E26A5A}
+.card-front .dots i:nth-child(2){background:#E2B84A}
+.card-front .dots i:nth-child(3){background:#5BC47A}
+.bar-title{font-size:12px;font-weight:700;color:#ECE8F2;letter-spacing:-.01em}
+.bar-pill{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#DCD2FF;background:rgba(109,40,217,.28);border:1px solid rgba(167,139,250,.28);padding:5px 8px;border-radius:999px;line-height:1}
+.collage-float{position:absolute;z-index:6;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 24px -16px rgba(24,24,27,.35);font-size:12px;font-weight:700;color:var(--ink-2)}
+.collage-float svg{width:15px;height:15px;color:var(--violet);flex:0 0 15px}
+.float-link{left:0;bottom:38px}
+.float-export{right:6px;top:24px}
+@media (max-width:1180px){
+  .hero-collage{min-height:460px}
+  .card-front{width:82%}
+}
+@media (max-width:1020px){
+  .hero-collage{max-width:760px;margin:0 auto}
+}
 @media (max-width:680px){
-  .monitor-screen{border-radius:10px}
+  .hero-collage{min-height:340px;padding:22px 10px 16px}
+  .collage-bg{border-radius:22px}
+  .card-back{width:58%}
+  .card-left{top:40px;left:0}
+  .card-right{top:58px;right:0}
+  .card-front{width:86%;margin-top:26px}
+  .collage-float{display:none}
+}
+@media (max-width:420px){
+  .hero-collage{min-height:290px}
+  .card-front{width:92%}
 }
 
 /* ---------- stack strip ---------- */
@@ -463,27 +490,39 @@ h1,h2,h3{text-wrap:balance}
       </div>
 
       <div class="hero-visual reveal d2" aria-label="PDF Snap app preview">
-        <div class="monitor">
-          <div class="monitor-screen">
-            <div class="shot-bar">
-              <div class="shot-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <div class="shot-title">
-                <img src="assets/logo.svg" width="14" height="14" alt="" aria-hidden="true">
-                <span>PDF Snap</span>
-              </div>
-              <div class="shot-meta" id="screenLabel">New Catalog</div>
-            </div>
-            <div class="screen-viewport" id="screenViewport">
-              <img class="shot-img screen-slide is-active" data-label="New Catalog" src="assets/screens/catalog-dark.jpg" width="1750" height="1128" alt="PDF Snap New Catalog screen showing a Shopify collection turned into a product catalog" fetchpriority="high" decoding="async">
-              <img class="shot-img screen-slide" data-label="PDFs History" src="assets/screens/history-dark.jpg" width="1750" height="1128" alt="PDF Snap PDFs History screen showing saved catalogs" loading="lazy" decoding="async">
-              <img class="shot-img screen-slide" data-label="Settings" src="assets/screens/settings-light.jpg" width="1750" height="1128" alt="PDF Snap Settings screen in light theme" loading="lazy" decoding="async">
-            </div>
+        <div class="hero-collage">
+          <div class="collage-bg" aria-hidden="true">
+            <span class="collage-glow glow-a"></span>
+            <span class="collage-glow glow-b"></span>
+            <span class="collage-grid"></span>
           </div>
 
-          <div class="screen-dots" aria-label="Screen previews">
-            <button type="button" class="screen-dot is-active" data-screen="0" aria-label="Show New Catalog screen" aria-pressed="true"></button>
-            <button type="button" class="screen-dot" data-screen="1" aria-label="Show PDFs History screen" aria-pressed="false"></button>
-            <button type="button" class="screen-dot" data-screen="2" aria-label="Show Settings screen" aria-pressed="false"></button>
+          <figure class="collage-card card-back card-left">
+            <div class="collage-card-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img src="assets/screens/settings-light.jpg" width="1750" height="1128" alt="PDF Snap settings screen" loading="lazy" decoding="async">
+          </figure>
+
+          <figure class="collage-card card-back card-right">
+            <div class="collage-card-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <img src="assets/screens/history-dark.jpg" width="1750" height="1128" alt="PDF Snap PDFs history screen" loading="lazy" decoding="async">
+          </figure>
+
+          <figure class="collage-card card-front">
+            <div class="collage-card-bar" aria-hidden="true">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="bar-title">New Catalog</span>
+              <span class="bar-pill">PDF Ready</span>
+            </div>
+            <img src="assets/screens/catalog-dark.jpg" width="1750" height="1128" alt="PDF Snap new catalog screen showing a Shopify collection turned into a product catalog" fetchpriority="high" decoding="async">
+          </figure>
+
+          <div class="collage-float float-link" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>Clickable products</span>
+          </div>
+          <div class="collage-float float-export" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5"/><path d="M9 15h6M9 11h2"/></svg>
+            <span>Export PDF</span>
           </div>
         </div>
       </div>
@@ -977,45 +1016,6 @@ h1,h2,h3{text-wrap:balance}
   window.addEventListener('scroll', syncActive, { passive: true });
   syncActive();
 
-  /* monitor slideshow */
-  var slides = Array.prototype.slice.call(document.querySelectorAll('.screen-slide'));
-  var dots = Array.prototype.slice.call(document.querySelectorAll('.screen-dot'));
-  var label = document.getElementById('screenLabel');
-  var viewport = document.getElementById('screenViewport');
-  var current = 0;
-  var timer = null;
-  function showSlide(next) {
-    if (!slides.length || next === current) return;
-    var prev = current;
-    current = (next + slides.length) % slides.length;
-    slides[prev].classList.remove('is-active');
-    slides[prev].classList.add('is-leaving');
-    slides[current].classList.add('is-active');
-    slides[current].classList.remove('is-leaving');
-    if (label) label.textContent = slides[current].getAttribute('data-label') || '';
-    dots.forEach(function (d, i) {
-      var on = i === current;
-      d.classList.toggle('is-active', on);
-      d.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    setTimeout(function(){ slides[prev].classList.remove('is-leaving'); }, 850);
-  }
-  function startSlides() {
-    stopSlides();
-    timer = setInterval(function(){ showSlide(current + 1); }, 3200);
-  }
-  function stopSlides(){ if (timer) { clearInterval(timer); timer = null; } }
-  dots.forEach(function (d) {
-    d.addEventListener('click', function () {
-      showSlide(parseInt(d.getAttribute('data-screen'), 10) || 0);
-      startSlides();
-    });
-  });
-  if (viewport) {
-    viewport.addEventListener('mouseenter', stopSlides);
-    viewport.addEventListener('mouseleave', startSlides);
-  }
-  if (slides.length > 1) startSlides();
 })();
 </script>
 </body>
