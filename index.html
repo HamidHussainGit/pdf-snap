@@ -107,55 +107,25 @@ h1,h2,h3{text-wrap:balance}
 .hero-cta{display:flex;align-items:center;flex-wrap:wrap;gap:16px 22px;margin-top:32px}
 .hero-specs{margin:24px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
 .hero-visual{min-width:0}
-.hero-collage{position:relative;min-height:520px;padding:34px 24px 24px;isolation:isolate}
-.collage-bg{position:absolute;inset:0;border-radius:28px;background:linear-gradient(180deg,#FBFAFF 0%,#F3F0FA 100%);border:1px solid #E8E3F2;overflow:hidden;z-index:0}
-.collage-glow{position:absolute;border-radius:50%;filter:blur(2px);pointer-events:none}
-.glow-a{width:320px;height:320px;right:-60px;top:-40px;background:radial-gradient(circle at 30% 30%, rgba(167,139,250,.45), rgba(167,139,250,0) 72%)}
-.glow-b{width:260px;height:260px;left:-40px;bottom:20px;background:radial-gradient(circle at 30% 30%, rgba(221,214,254,.9), rgba(221,214,254,0) 74%)}
-.collage-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(109,40,217,.035) 1px, transparent 1px),linear-gradient(90deg, rgba(109,40,217,.035) 1px, transparent 1px);background-size:28px 28px;mask-image:radial-gradient(circle at 50% 45%, #000 35%, transparent 95%);-webkit-mask-image:radial-gradient(circle at 50% 45%, #000 35%, transparent 95%)}
-.collage-card{position:absolute;margin:0;border-radius:14px;overflow:hidden;background:#18181B;border:1px solid rgba(24,24,27,.12);box-shadow:0 18px 40px -22px rgba(24,24,27,.45),0 6px 16px -10px rgba(24,24,27,.2);transition:transform .35s var(--ease), box-shadow .35s var(--ease)}
-.collage-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
-.collage-card-bar{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#1C1B22;border-bottom:1px solid rgba(255,255,255,.08);min-height:38px}
-.collage-card-bar span{width:8px;height:8px;border-radius:50%;background:#3F3D47}
-.collage-card-bar span:nth-child(1){background:#E26A5A}
-.collage-card-bar span:nth-child(2){background:#E2B84A}
-.collage-card-bar span:nth-child(3){background:#5BC47A}
-.card-back{width:54%;filter:saturate(.88) brightness(.98)}
-.card-left{left:2%;top:58px;transform:rotate(-6deg);z-index:1}
-.card-right{right:2%;top:92px;transform:rotate(5.5deg);z-index:2}
-.card-front{position:relative;width:78%;margin:34px auto 0;z-index:4;transform:rotate(-1.2deg);box-shadow:0 28px 60px -28px rgba(24,24,27,.55),0 10px 24px -12px rgba(24,24,27,.25)}
-.card-front:hover{transform:rotate(-1.2deg) translateY(-4px)}
-.card-front .collage-card-bar{gap:10px;padding:10px 14px}
-.card-front .dots{display:inline-flex;gap:6px;width:auto;height:auto;background:transparent}
-.card-front .dots i{width:9px;height:9px;border-radius:50%;background:#3F3D47;display:block}
-.card-front .dots i:nth-child(1){background:#E26A5A}
-.card-front .dots i:nth-child(2){background:#E2B84A}
-.card-front .dots i:nth-child(3){background:#5BC47A}
-.bar-title{font-size:12px;font-weight:700;color:#ECE8F2;letter-spacing:-.01em}
-.bar-pill{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#DCD2FF;background:rgba(109,40,217,.28);border:1px solid rgba(167,139,250,.28);padding:5px 8px;border-radius:999px;line-height:1}
-.collage-float{position:absolute;z-index:6;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 24px -16px rgba(24,24,27,.35);font-size:12px;font-weight:700;color:var(--ink-2)}
-.collage-float svg{width:15px;height:15px;color:var(--violet);flex:0 0 15px}
-.float-link{left:0;bottom:38px}
-.float-export{right:6px;top:24px}
+.hero-collage{display:grid;grid-template-columns:1.15fr .85fr;grid-template-areas:"main top" "main bottom";gap:14px;align-items:stretch}
+.collage-card{margin:0;border-radius:14px;overflow:hidden;background:#fff;border:1px solid #E1E1E6;box-shadow:0 10px 24px -20px rgba(24,24,27,.35);display:flex;flex-direction:column;min-width:0}
+.collage-card img{display:block;width:100%;height:auto;aspect-ratio: 16 / 10;object-fit:cover;object-position:top left}
+.shot-tag{padding:9px 12px;font-size:11px;font-weight:750;letter-spacing:.01em;color:var(--ink-2);background:#fff;border-top:1px solid #EBEBEE}
+.shot-main{grid-area:main}
+.shot-top{grid-area:top}
+.shot-bottom{grid-area:bottom}
+.shot-main img{aspect-ratio: 10 / 13;min-height:100%}
+.shot-top img,.shot-bottom img{aspect-ratio: 4 / 3}
 @media (max-width:1180px){
-  .hero-collage{min-height:460px}
-  .card-front{width:82%}
+  .shot-main img{aspect-ratio: 4 / 5}
 }
 @media (max-width:1020px){
-  .hero-collage{max-width:760px;margin:0 auto}
+  .hero-collage{max-width:820px;margin:0 auto}
 }
 @media (max-width:680px){
-  .hero-collage{min-height:340px;padding:22px 10px 16px}
-  .collage-bg{border-radius:22px}
-  .card-back{width:58%}
-  .card-left{top:40px;left:0}
-  .card-right{top:58px;right:0}
-  .card-front{width:86%;margin-top:26px}
-  .collage-float{display:none}
-}
-@media (max-width:420px){
-  .hero-collage{min-height:290px}
-  .card-front{width:92%}
+  .hero-collage{grid-template-columns:1fr;grid-template-areas:"main" "top" "bottom";gap:12px}
+  .shot-main img{aspect-ratio: 4 / 3}
+  .shot-top img,.shot-bottom img{aspect-ratio: 16 / 10}
 }
 
 /* ---------- stack strip ---------- */
@@ -491,39 +461,18 @@ h1,h2,h3{text-wrap:balance}
 
       <div class="hero-visual reveal d2" aria-label="PDF Snap app preview">
         <div class="hero-collage">
-          <div class="collage-bg" aria-hidden="true">
-            <span class="collage-glow glow-a"></span>
-            <span class="collage-glow glow-b"></span>
-            <span class="collage-grid"></span>
-          </div>
-
-          <figure class="collage-card card-back card-left">
-            <div class="collage-card-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-            <img src="assets/screens/settings-light.jpg" width="1750" height="1128" alt="PDF Snap settings screen" loading="lazy" decoding="async">
-          </figure>
-
-          <figure class="collage-card card-back card-right">
-            <div class="collage-card-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-            <img src="assets/screens/history-dark.jpg" width="1750" height="1128" alt="PDF Snap PDFs history screen" loading="lazy" decoding="async">
-          </figure>
-
-          <figure class="collage-card card-front">
-            <div class="collage-card-bar" aria-hidden="true">
-              <span class="dots"><i></i><i></i><i></i></span>
-              <span class="bar-title">New Catalog</span>
-              <span class="bar-pill">PDF Ready</span>
-            </div>
+          <figure class="collage-card shot-main">
             <img src="assets/screens/catalog-dark.jpg" width="1750" height="1128" alt="PDF Snap new catalog screen showing a Shopify collection turned into a product catalog" fetchpriority="high" decoding="async">
+            <figcaption class="shot-tag">New Catalog</figcaption>
           </figure>
-
-          <div class="collage-float float-link" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            <span>Clickable products</span>
-          </div>
-          <div class="collage-float float-export" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5"/><path d="M9 15h6M9 11h2"/></svg>
-            <span>Export PDF</span>
-          </div>
+          <figure class="collage-card shot-top">
+            <img src="assets/screens/settings-light.jpg" width="1750" height="1128" alt="PDF Snap settings screen" loading="lazy" decoding="async">
+            <figcaption class="shot-tag">Settings</figcaption>
+          </figure>
+          <figure class="collage-card shot-bottom">
+            <img src="assets/screens/history-dark.jpg" width="1750" height="1128" alt="PDF Snap PDFs history screen" loading="lazy" decoding="async">
+            <figcaption class="shot-tag">PDFs History</figcaption>
+          </figure>
         </div>
       </div>
     </div>
